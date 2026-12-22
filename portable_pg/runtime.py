@@ -92,10 +92,11 @@ class Runtime:
             self.data,
             "-U",
             admin,
-            "--pwfile=" + str(password_file),
+            "--pwfile=" + str(Path(password_file).absolute()),
             "--auth=scram-sha-256",
             "--encoding=UTF8",
             "--locale=C",
+            cwd=self.home,
             stdout=subprocess.DEVNULL,
         )
         with (self.data / "postgresql.conf").open("a", encoding="utf8") as f:
@@ -129,6 +130,7 @@ class Runtime:
             "-t",
             "60",
             "start",
+            cwd=self.home,
             stdout=subprocess.DEVNULL,
         )
         return True
