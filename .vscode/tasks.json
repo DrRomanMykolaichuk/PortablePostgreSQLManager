@@ -1,0 +1,131 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "01 | Prepare Python and PostgreSQL",
+      "type": "process",
+      "command": "python3.12",
+      "args": [
+        "workshop.py",
+        "prepare"
+      ],
+      "windows": {
+        "command": "py",
+        "args": [
+          "-3.12",
+          "workshop.py",
+          "prepare"
+        ]
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "02 | Start PostgreSQL",
+      "type": "process",
+      "command": "python3.12",
+      "args": [
+        "workshop.py",
+        "start"
+      ],
+      "windows": {
+        "command": "py",
+        "args": [
+          "-3.12",
+          "workshop.py",
+          "start"
+        ]
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "03 | Run synthetic research example",
+      "type": "process",
+      "command": "python3.12",
+      "args": [
+        "workshop.py",
+        "demo"
+      ],
+      "windows": {
+        "command": "py",
+        "args": [
+          "-3.12",
+          "workshop.py",
+          "demo"
+        ]
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "04 | Show cluster status",
+      "type": "process",
+      "command": "python3.12",
+      "args": [
+        "workshop.py",
+        "status"
+      ],
+      "windows": {
+        "command": "py",
+        "args": [
+          "-3.12",
+          "workshop.py",
+          "status"
+        ]
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "05 | Stop PostgreSQL",
+      "type": "process",
+      "command": "python3.12",
+      "args": [
+        "workshop.py",
+        "stop"
+      ],
+      "windows": {
+        "command": "py",
+        "args": [
+          "-3.12",
+          "workshop.py",
+          "stop"
+        ]
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "06 | Run isolated tests",
+      "type": "process",
+      "command": "python3.12",
+      "args": [
+        "workshop.py",
+        "test"
+      ],
+      "windows": {
+        "command": "py",
+        "args": [
+          "-3.12",
+          "workshop.py",
+          "test"
+        ]
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    }
+  ]
+}

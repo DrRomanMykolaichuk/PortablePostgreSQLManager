@@ -1,0 +1,12 @@
+.venv/
+.portable-pg/
+.local/
+.env
+*.dump
+*.log
+*.egg-info/
+__pycache__/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/

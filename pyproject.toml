@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "portable-postgresql-manager"
+version = "0.1.0"
+description = "Project-local PostgreSQL 17 lifecycle for teaching and research"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = ["psycopg[binary]>=3.2,<4", "filelock>=3.18,<5"]
+
+[project.optional-dependencies]
+bundled = ["postgresql-binaries==17.11.0"]
+test = ["pytest>=8,<10", "ruff==0.17.8", "fastapi>=0.115,<1", "httpx>=0.27,<1"]
+
+[project.scripts]
+portable-pg = "portable_pg.__main__:main"
+
+[tool.setuptools]
+packages = ["portable_pg"]
+
+[tool.ruff]
+line-length = 100
+[tool.pytest.ini_options]
+testpaths = ["tests"]
