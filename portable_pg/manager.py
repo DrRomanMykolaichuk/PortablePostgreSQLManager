@@ -70,10 +70,12 @@ class Manager:
             write_private(self.settings, json.dumps(config, indent=2))
         cfg = self._load()
         if not (rt.data / "PG_VERSION").exists():
-            with tempfile.TemporaryDirectory(dir=self.home) as d:
-                pw = Path(d) / "pw"
-                write_private(pw, cfg["passwords"]["bootstrap"] + "\n")
-                rt.initialize(cfg["port"], pw)
+            # Inherit the user SID from the private home. On Windows a 0700
+            # temp directory can block the restricted token used by initdb.
+            with tempfile.NamedTemporaryFile(dir=self.home, delete_on_close=False) as pw:
+                pw.write((cfg["passwords"]["bootstrap"] + "\n").encode())
+                pw.close()
+                rt.initialize(cfg["port"], pw.name)
         return cfg
 
     def _params(self, db, role):

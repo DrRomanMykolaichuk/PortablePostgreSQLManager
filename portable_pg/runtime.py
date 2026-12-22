@@ -85,7 +85,7 @@ class Runtime:
         if (self.data / "PG_VERSION").exists():
             self.verify()
             return
-        self.data.mkdir(mode=0o700, exist_ok=True)
+        self.data.mkdir(mode=0o777 if os.name == "nt" else 0o700, exist_ok=True)
         self.run(
             "initdb",
             "-D",
